@@ -294,6 +294,7 @@ export function Composer({
                       setIsComposing(false);
                       handleCompositionEnd();
                     }}
+                    id="conversation-composer-input"
                     placeholder={t("footer.typeYourMessage")}
                     aria-label={t("footer.typeYourMessage")}
                     {...footerStyles.footer.input}

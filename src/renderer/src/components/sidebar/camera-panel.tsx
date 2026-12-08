@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Button, Text } from '@chakra-ui/react';
 import { FiCamera } from 'react-icons/fi';
 import { useTranslation } from 'react-i18next';
 import { Tooltip } from '@/components/ui/tooltip';
@@ -50,6 +50,7 @@ function VideoStream({
       autoPlay
       playsInline
       muted
+      aria-hidden="true"
       style={sidebarStyles.cameraPanel.video}
       {...(isStreaming ? {} : { display: 'none' })}
     />
@@ -87,12 +88,20 @@ function CameraPanel(): JSX.Element {
         content={isStreaming ? t('footer.cameraStopping') : t('footer.cameraControl')}
         open={isHovering && !error}
       >
-        <Box
+        <Button
+          variant="plain"
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          type="button"
+          aria-label={isStreaming ? t('footer.cameraStopping') : t('footer.cameraControl')}
           {...sidebarStyles.cameraPanel.videoContainer}
           onClick={toggleCamera}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           cursor="pointer"
+          color="inherit"
+          font="inherit"
           position="relative"
           _hover={{
             bg: 'whiteAlpha.100',
@@ -108,7 +117,7 @@ function CameraPanel(): JSX.Element {
               {!isStreaming && <CameraPlaceholder />}
             </>
           )}
-        </Box>
+        </Button>
       </Tooltip>
     </Box>
   );

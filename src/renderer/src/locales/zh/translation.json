@@ -98,7 +98,8 @@
     "history": "聊天记录",
     "newConversation": "新对话",
     "windowMode": "窗口模式",
-    "petMode": "宠物模式"
+    "petMode": "宠物模式",
+    "home": "首页"
   },
   "group": {
     "management": "群组管理",
@@ -174,5 +175,42 @@
     "waitingForHeartbeat": "正在等待第一次心跳…",
     "heartbeatHelp": "小型心跳会测量往返时间，让你在说话前了解连接质量。",
     "reconnectHint": "准备好后可以重新连接。"
+  },
+  "companion": {
+    "fallbackName": "伙伴",
+    "readyWhenYouAre": "随时准备陪伴你",
+    "journeyTitle": "初次时光",
+    "journeyHelp": "四个轻松的小步骤——没有连续打卡，也没有压力。",
+    "journeyComplete": "温馨的开始——你已经准备好了。",
+    "progressLabel": "温馨启程进度",
+    "stepsLabel": "初次时光清单",
+    "done": "完成",
+    "providerSnagTitle": "伙伴遇到了模型服务问题",
+    "providerSnagHelp": "请检查模型服务设置或日志，准备好后再试一次。",
+    "connectionTitle": "连接舒适度",
+    "connectionChartLabel": "连接延迟随时间变化",
+    "rhythmTitle": "对话节奏",
+    "rhythmChartLabel": "你与伙伴的消息分布",
+    "noMessagesYet": "你们的第一次交流会显示在这里。",
+    "you": "你",
+    "toolUses": "次工具调用",
+    "steps": {
+      "connect": {
+        "title": "连接",
+        "action": "连接"
+      },
+      "hello": {
+        "title": "问好",
+        "action": "输入"
+      },
+      "voice": {
+        "title": "麦克风",
+        "action": "开启"
+      },
+      "scene": {
+        "title": "场景",
+        "action": "个性化"
+      }
+    }
   }
 }

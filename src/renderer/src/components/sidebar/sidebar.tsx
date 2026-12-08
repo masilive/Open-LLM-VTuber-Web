@@ -54,19 +54,19 @@ const ToggleButton = memo(
         : "rotate(180deg)";
 
     return (
-      <Box
+      <Button
         {...sidebarStyles.sidebar.toggleButton}
-        role="button"
-        tabIndex={0}
+        type="button"
+        variant="plain"
+        minW={0}
+        p={0}
+        borderRadius={0}
         aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         style={{ transform: rotation }}
         onClick={onToggle}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") onToggle();
-        }}
       >
         <Icon />
-      </Box>
+      </Button>
     );
   },
 );
@@ -194,7 +194,7 @@ const SidebarContent = memo(
         />
       </Box>
       <ChatHistoryPanel />
-      <BottomTab />
+      <BottomTab onOpenSettings={onSettingsOpen} />
     </Box>
   ),
 );
