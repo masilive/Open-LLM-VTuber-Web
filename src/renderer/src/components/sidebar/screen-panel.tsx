@@ -1,5 +1,5 @@
 /* eslint-disable */
-import { Box, Text } from "@chakra-ui/react";
+import { Box, Button, Text } from "@chakra-ui/react";
 import { FiMonitor } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -56,6 +56,7 @@ function VideoStream({
       autoPlay
       playsInline
       muted
+      aria-hidden="true"
       style={sidebarStyles.screenPanel.video}
       {...(isStreaming ? {} : { display: "none" })}
     />
@@ -89,12 +90,20 @@ function ScreenPanel(): JSX.Element {
         }
         open={isHovering && !error}
       >
-        <Box
+        <Button
+          variant="plain"
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          type="button"
+          aria-label={isStreaming ? t('footer.screenStopping') : t('footer.screenControl')}
           {...sidebarStyles.screenPanel.screenContainer}
           onClick={toggleCapture}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           cursor="pointer"
+          color="inherit"
+          font="inherit"
           position="relative"
           _hover={{
             bg: "whiteAlpha.100",
@@ -110,7 +119,7 @@ function ScreenPanel(): JSX.Element {
               {!isStreaming && <ScreenPlaceholder />}
             </>
           )}
-        </Box>
+        </Button>
       </Tooltip>
     </Box>
   );

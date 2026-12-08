@@ -101,7 +101,8 @@
     "history": "Chat history",
     "newConversation": "New conversation",
     "windowMode": "Window mode",
-    "petMode": "Pet mode"
+    "petMode": "Pet mode",
+    "home": "Home"
   },
   "group": {
     "management": "Group Management",
@@ -177,5 +178,42 @@
     "waitingForHeartbeat": "Waiting for the first heartbeat…",
     "heartbeatHelp": "A small heartbeat measures round-trip time so you can see connection quality before speaking.",
     "reconnectHint": "Reconnect when you are ready."
+  },
+  "companion": {
+    "fallbackName": "Companion",
+    "readyWhenYouAre": "ready when you are",
+    "journeyTitle": "First moments",
+    "journeyHelp": "Four small ways to settle in — no streaks, no pressure.",
+    "journeyComplete": "A cozy start — you are all set.",
+    "progressLabel": "Cozy start progress",
+    "stepsLabel": "First moments checklist",
+    "done": "Done",
+    "providerSnagTitle": "Your companion hit a provider snag",
+    "providerSnagHelp": "Check the model provider settings or logs, then try again when you are ready.",
+    "connectionTitle": "Connection comfort",
+    "connectionChartLabel": "Connection latency over time",
+    "rhythmTitle": "Conversation rhythm",
+    "rhythmChartLabel": "Messages shared by you and your companion",
+    "noMessagesYet": "Your first exchange will appear here.",
+    "you": "You",
+    "toolUses": "tool uses",
+    "steps": {
+      "connect": {
+        "title": "Connect",
+        "action": "Connect"
+      },
+      "hello": {
+        "title": "Say hi",
+        "action": "Write"
+      },
+      "voice": {
+        "title": "Mic",
+        "action": "Enable"
+      },
+      "scene": {
+        "title": "Scene",
+        "action": "Personalize"
+      }
+    }
   }
 }

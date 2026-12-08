@@ -1,4 +1,4 @@
-import { Box, Button, HStack, Text, VStack } from "@chakra-ui/react";
+import { Button, HStack, Text, VStack } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { FiRefreshCw, FiWifi, FiWifiOff } from "react-icons/fi";
 import { StatusPill } from "@/components/ui/status-pill";
@@ -34,23 +34,19 @@ export function ConnectionStatus(): JSX.Element {
   return (
     <PopoverRoot positioning={{ placement: "bottom-start" }}>
       <PopoverTrigger asChild>
-        <Box
-          display="inline-block"
-          cursor="pointer"
-          aria-label={t("connection.detailsTitle")}
-        >
-          <StatusPill
-            tone={model.tone}
-            icon={model.isConnected ? <FiWifi /> : <FiWifiOff />}
-            label={t(statusKey)}
-            detail={
-              model.isConnected
-                ? formatLatency(model.stats.latestMs)
-                : undefined
-            }
-            minWidth="112px"
-          />
-        </Box>
+        <StatusPill
+          tone={model.tone}
+          icon={model.isConnected ? <FiWifi /> : <FiWifiOff />}
+          label={t(statusKey)}
+          detail={
+            model.isConnected
+              ? formatLatency(model.stats.latestMs)
+              : undefined
+          }
+          minWidth="112px"
+          onClick={() => undefined}
+          ariaLabel={t("connection.detailsTitle")}
+        />
       </PopoverTrigger>
       <PopoverContent
         width="280px"

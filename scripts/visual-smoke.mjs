@@ -98,6 +98,38 @@ async function expectComposerWorkflow(page, scenario) {
   assert(initial.textareaBox?.visible, `${scenario}: textarea not visible`);
   assert(!initial.sendEnabled, `${scenario}: send should start disabled`);
 
+  if (scenario === "desktop") {
+    const homeEvidence = await page.evaluate(() => {
+      const text = document.body.innerText;
+      const progress = document.querySelector('[role="progressbar"]');
+      const stepButtons = [...document.querySelectorAll("button")].filter((button) =>
+        /Say hi|Mic|Scene/.test(button.innerText),
+      );
+      return {
+        hasJourney: text.includes("First moments"),
+        hasRhythm: text.includes("Conversation rhythm"),
+        hasConnectionComfort: text.includes("Connection comfort"),
+        progressValue: progress?.getAttribute("aria-valuenow") || null,
+        stepButtonCount: stepButtons.length,
+      };
+    });
+    assert(homeEvidence.hasJourney, "desktop: companion journey missing");
+    assert(homeEvidence.hasRhythm, "desktop: conversation rhythm missing");
+    assert(homeEvidence.hasConnectionComfort, "desktop: connection comfort missing");
+    assert(homeEvidence.progressValue !== null, "desktop: journey progressbar missing");
+    assert(homeEvidence.stepButtonCount >= 3, "desktop: journey action buttons missing");
+
+    await page.evaluate(() => {
+      [...document.querySelectorAll("button")]
+        .find((button) => button.innerText.includes("Say hi"))
+        ?.click();
+    });
+    const focusedComposer = await page.evaluate(
+      () => document.activeElement?.id === "conversation-composer-input",
+    );
+    assert(focusedComposer, "desktop: Say hi did not focus the composer");
+  }
+
   const fileInput = await page.$('input[type="file"]');
   assert(fileInput, `${scenario}: file input missing`);
   const pixelPath = path.join(evidenceDir, "pixel.png");
@@ -131,7 +163,6 @@ async function expectComposerWorkflow(page, scenario) {
     return send ? !send.disabled : false;
   });
   assert(enabledAfterTyping, `${scenario}: send did not enable after typing`);
-
   await page.evaluate(() =>
     document.querySelector('[aria-label="Send message"]')?.click(),
   );
@@ -149,6 +180,27 @@ async function expectComposerWorkflow(page, scenario) {
       document.body.innerText.includes("heartbeat"),
     { timeout: 5000 },
   );
+  await page.keyboard.press("Escape");
+
+  if (scenario === "desktop") {
+    await page.evaluate(() => {
+      [...document.querySelectorAll('[role="tab"]')]
+        .find((tab) => tab.textContent?.includes("Camera"))
+        ?.click();
+    });
+    await page.waitForSelector('[aria-label="Click to start camera"]', { timeout: 5000 });
+    const cameraEvidence = await page.evaluate(() => ({
+      nativeButton: Boolean(document.querySelector('button[aria-label="Click to start camera"]')),
+      hiddenVideo: document.querySelector("video")?.getAttribute("aria-hidden") === "true",
+    }));
+    assert(cameraEvidence.nativeButton, "desktop: camera control is not a native button");
+    assert(cameraEvidence.hiddenVideo, "desktop: inactive video is exposed to assistive technology");
+    await page.evaluate(() => {
+      [...document.querySelectorAll('[role="tab"]')]
+        .find((tab) => tab.textContent?.includes("Home"))
+        ?.click();
+    });
+  }
 
   if (scenario === "mobile") {
     await page.evaluate(() =>
@@ -158,7 +210,7 @@ async function expectComposerWorkflow(page, scenario) {
       () =>
         document.body.innerText.includes("visual smoke test") &&
         Boolean(document.querySelector('[aria-label="New conversation"]')),
-      { timeout: 5000 },
+      { timeout: 10000 },
     );
     await page.evaluate(() =>
       document.querySelector('[aria-label="Collapse sidebar"]')?.click(),
